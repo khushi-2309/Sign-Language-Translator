@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SignBridge — Sign Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Guide-specific styles — body becomes scrollable here */
+    html,body { height:auto; overflow:auto; }
+    .page { max-width:1080px; margin:0 auto; padding:32px 24px 72px; position:relative; z-index:1; }
+    .hero { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; margin-bottom:40px; padding-bottom:36px; border-bottom:1px solid var(--border); }
+    .hero-eyebrow { display:inline-flex; align-items:center; font-size:11px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.8px; margin-bottom:12px; }
+    .hero-title { font-size:38px; font-weight:800; color:var(--ink); line-height:1.1; margin-bottom:10px; letter-spacing:-.5px; }
+    .hero-title em { font-style:italic; color:var(--teal); }
+    .hero-sub { font-size:15px; color:var(--ink3); line-height:1.7; max-width:520px; }
+    .hero-pills { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+    .hp { padding:5px 13px; border-radius:20px; font-size:12px; font-weight:700; border:1px solid; box-shadow:var(--shadow); }
+    .hp-t { background:var(--teal-l);   color:var(--teal-d); border-color:rgba(15,118,110,0.3); }
+    .hp-a { background:var(--amber-l);  color:var(--amber);  border-color:rgba(180,83,9,0.25); }
+    .hp-v { background:var(--violet-l); color:var(--violet); border-color:rgba(109,40,217,0.25); }
+    .hero-stat { background:var(--white); border:1px solid var(--border); border-radius:var(--r2); padding:20px 26px; text-align:center; box-shadow:var(--shadow2); flex-shrink:0; }
+    .stat-num { font-size:44px; font-weight:800; color:var(--teal); line-height:1; }
+    .stat-lbl { font-size:11px; color:var(--ink4); font-weight:500; margin-top:4px; }
+    .sec { display:flex; align-items:center; gap:12px; margin:40px 0 18px; }
+    .sec-tag { padding:4px 12px; border-radius:20px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; border:1px solid; }
+    .st-t { background:var(--teal-l);   color:var(--teal-d); border-color:rgba(15,118,110,0.3); }
+    .st-a { background:var(--amber-l);  color:var(--amber);  border-color:rgba(180,83,9,0.25); }
+    .st-v { background:var(--violet-l); color:var(--violet); border-color:rgba(109,40,217,0.25); }
+    .st-s { background:var(--sage-l);   color:var(--sage);   border-color:rgba(22,101,52,0.25); }
+    .st-r { background:var(--rose-l);   color:var(--rose);   border-color:rgba(190,24,93,0.25); }
+    .sec-title { font-size:21px; font-weight:700; color:var(--ink); }
+    .sec-rule { flex:1; height:1px; background:var(--border); }
+    .how-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-bottom:20px; }
+    .how-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r2); padding:18px; box-shadow:var(--shadow); transition:all .18s; }
+    .how-card:hover { box-shadow:var(--shadow2); transform:translateY(-2px); }
+    .how-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:10px; }
+    .hi-t{background:var(--teal-l);}  .hi-a{background:var(--amber-l);}
+    .hi-v{background:var(--violet-l);}  .hi-s{background:var(--sage-l);}
+    .how-title { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+    .how-desc  { font-size:12px; color:var(--ink3); line-height:1.65; }
+    .tips { background:var(--sage-l); border:1px solid rgba(22,101,52,0.2); border-radius:var(--r2); padding:16px 20px; margin-bottom:8px; }
+    .tips-head { font-size:12px; font-weight:700; color:var(--sage); text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px; }
+    .tips-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+    .tip { display:flex; gap:8px; align-items:flex-start; font-size:12px; color:var(--ink2); line-height:1.5; }
+    .tip-n { width:18px; height:18px; border-radius:50%; background:var(--sage); color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; flex-shrink:0; margin-top:1px; }
+    .signs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:9px; }
+    .sign-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r2); padding:12px 9px 10px; text-align:center; transition:all .18s; box-shadow:var(--shadow); }
+    .sign-card:hover { border-color:rgba(15,118,110,0.35); box-shadow:var(--shadow2); transform:translateY(-2px); }
+    .sign-img { width:78px; height:78px; object-fit:contain; border-radius:8px; background:var(--bg2); border:1px solid var(--border); margin:0 auto 9px; display:block; }
+    .sign-emoji { font-size:42px; line-height:1; margin-bottom:9px; display:block; }
+    .sign-letter { font-family:var(--mono); font-size:22px; font-weight:600; color:var(--teal); margin-bottom:4px; }
+    .sign-letter.num    { color:var(--amber); }
+    .sign-letter.phrase { font-size:11px; color:var(--violet); font-weight:700; font-family:var(--sans); }
+    .sign-desc { font-size:10.5px; color:var(--ink3); line-height:1.5; }
+    .phrase-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:9px; }
+    .phrase-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:12px 14px; box-shadow:var(--shadow); transition:all .15s; }
+    .phrase-card:hover { border-color:rgba(109,40,217,0.3); box-shadow:var(--shadow2); }
+    .phrase-en { font-size:14px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+    .phrase-gl { font-size:10px; font-weight:700; color:var(--violet); margin-bottom:5px; font-family:var(--mono); }
+    .phrase-note { font-size:11px; color:var(--ink3); line-height:1.5; }
+    .diff-wrap { overflow-x:auto; border-radius:var(--r2); border:1px solid var(--border); box-shadow:var(--shadow); }
+    .diff-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .diff-table th { text-align:left; padding:10px 14px; background:var(--bg2); color:var(--ink); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.5px; border-bottom:1px solid var(--border); }
+    .diff-table td { padding:10px 14px; border-bottom:1px solid rgba(28,25,23,0.06); color:var(--ink3); line-height:1.65; vertical-align:top; }
+    .diff-table td:first-child { font-family:var(--mono); font-weight:600; color:var(--teal-d); font-size:12px; white-space:nowrap; background:var(--teal-l); }
+    .diff-table tr:hover td { background:var(--bg); }
+    .diff-table tr:hover td:first-child { background:var(--teal-l); }
+  </style>
+</head>
+<body>
+<div class="app" style="height:auto">
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo">🤟</div>
+      <div>
+        <div class="nav-name">SignBridge</div>
+        <div class="nav-sub">ASL Translator</div>
+      </div>
+    </a>
+    <ul>
+      <li><a href="index.html">Translator</a></li>
+      <li><a href="guide.html" class="active">Sign Guide</a></li>
+    </ul>
+    <div style="width:120px"></div>
+  </nav>
+
+  <div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow">Reference Guide</div>
+        <div class="hero-title">Hand Sign<br><em>Recognition Guide</em></div>
+        <div class="hero-sub">Step-by-step instructions for every ASL letter, number, and daily phrase. Follow these carefully to get the highest confidence readings from the translator.</div>
+        <div class="hero-pills">
+          <span class="hp hp-t">26 Letters</span>
+          <span class="hp hp-a">9 Numbers</span>
+          <span class="hp hp-v">23 Daily Signs</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">58</div>
+        <div class="stat-lbl">Total signs<br>supported</div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="sec"><span class="sec-tag st-t">01</span><span class="sec-title">How detection works</span><span class="sec-rule"></span></div>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-icon hi-t">📍</div><div class="how-title">21 Landmarks</div><div class="how-desc">MediaPipe tracks wrist, knuckles, and fingertip joints at up to 30 FPS using a neural network trained on millions of hand images.</div></div>
+      <div class="how-card"><div class="how-icon hi-a">📐</div><div class="how-title">Feature Extraction</div><div class="how-desc">Extension ratios, tip distances, palm angle, and thumb position are computed per frame — normalised by palm width so size doesn't matter.</div></div>
+      <div class="how-card"><div class="how-icon hi-v">🎯</div><div class="how-title">Unique Rules Per Sign</div><div class="how-desc">Every sign has distinct conditions. Hard disambiguation rules resolve conflicts — fist letters (A/S/E/M/N/T) are separated by exact thumb position.</div></div>
+      <div class="how-card"><div class="how-icon hi-s">📊</div><div class="how-title">9-Frame Smoothing</div><div class="how-desc">Last 9 frames are majority-voted to eliminate noise. Only results above 55% confidence register — preventing false positives.</div></div>
+    </div>
+    <div class="tips">
+      <div class="tips-head">Tips for best recognition</div>
+      <div class="tips-grid">
+        <div class="tip"><div class="tip-n">1</div>Good lighting — avoid shadows on your hand</div>
+        <div class="tip"><div class="tip-n">2</div>Center your hand clearly in the camera frame</div>
+        <div class="tip"><div class="tip-n">3</div>Hold each sign for 1–2 seconds steadily</div>
+        <div class="tip"><div class="tip-n">4</div>Face your palm toward the camera for most signs</div>
+        <div class="tip"><div class="tip-n">5</div>Keep fingers clearly separated for V, W, 5, K</div>
+        <div class="tip"><div class="tip-n">6</div>Rotate wrist slightly if confidence stays below 55%</div>
+      </div>
+    </div>
+
+    <!-- ALPHABET -->
+    <div class="sec"><span class="sec-tag st-t">02</span><span class="sec-title">ASL Alphabet — A to Z</span><span class="sec-rule"></span></div>
+    <div class="signs-grid">
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/a.gif" alt="A" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✊</span><div class="sign-letter">A</div><div class="sign-desc">Fist, thumb rests beside index — not over it</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/b.gif" alt="B" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">🖐️</span><div class="sign-letter">B</div><div class="sign-desc">4 fingers up together, thumb tucked flat</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/c.gif" alt="C" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">🤏</span><div class="sign-letter">C</div><div class="sign-desc">Curved C shape, visible gap, thumb spread</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/d.gif" alt="D" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">☝️</span><div class="sign-letter">D</div><div class="sign-desc">Index up, thumb touches middle+ring+pinky</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/e.gif" alt="E" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✊</span><div class="sign-letter">E</div><div class="sign-desc">Fingers curled, thumb tucked under palm</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/f.gif" alt="F" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">👌</span><div class="sign-letter">F</div><div class="sign-desc">Thumb+index circle, middle+ring+pinky up</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/g.gif" alt="G" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">👉</span><div class="sign-letter">G</div><div class="sign-desc">Index+thumb point sideways (gun shape)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/h.gif" alt="H" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✌️</span><div class="sign-letter">H</div><div class="sign-desc">Index+middle together pointing sideways</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/i.gif" alt="I" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">🤙</span><div class="sign-letter">I</div><div class="sign-desc">Only pinky up, all others in fist</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/j.gif" alt="J" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">🤙</span><div class="sign-letter">J</div><div class="sign-desc">I pose + thumb slightly out, trace J</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/k.gif" alt="K" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✌️</span><div class="sign-letter">K</div><div class="sign-desc">V shape up, thumb between the fingers</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/l.gif" alt="L" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">👆</span><div class="sign-letter">L</div><div class="sign-desc">Index up + thumb wide out (L-shape)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/m.gif" alt="M" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✊</span><div class="sign-letter">M</div><div class="sign-desc">Fist, thumb under 3 PIPs (index+mid+ring)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/n.gif" alt="N" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✊</span><div class="sign-letter">N</div><div class="sign-desc">Fist, thumb under only 2 PIPs (index+mid)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/o.gif" alt="O" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">👌</span><div class="sign-letter">O</div><div class="sign-desc">All fingers curve to touch thumb (closed O)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/p.gif" alt="P" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✌️</span><div class="sign-letter">P</div><div class="sign-desc">K handshape rotated pointing downward</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/q.gif" alt="Q" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">👇</span><div class="sign-letter">Q</div><div class="sign-desc">G handshape rotated pointing downward</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/r.gif" alt="R" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✌️</span><div class="sign-letter">R</div><div class="sign-desc">Index+middle UP and visibly crossed</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/s.gif" alt="S" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✊</span><div class="sign-letter">S</div><div class="sign-desc">Fist, thumb wraps across front of fingers</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/t.gif" alt="T" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✊</span><div class="sign-letter">T</div><div class="sign-desc">Thumb pokes up between index and middle</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/u.gif" alt="U" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✌️</span><div class="sign-letter">U</div><div class="sign-desc">Index+middle together pointing up (close)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/v.gif" alt="V" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">✌️</span><div class="sign-letter">V</div><div class="sign-desc">Index+middle spread apart — peace sign</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/w.gif" alt="W" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">🤟</span><div class="sign-letter">W</div><div class="sign-desc">Index+middle+ring spread pointing up</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/x.gif" alt="X" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">☝️</span><div class="sign-letter">X</div><div class="sign-desc">Index hooked/bent at first joint, fist</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/y.gif" alt="Y" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">🤙</span><div class="sign-letter">Y</div><div class="sign-desc">Thumb+pinky wide out (shaka sign)</div></div>
+      <div class="sign-card"><img class="sign-img" src="https://www.lifeprint.com/asl101/fingerspelling/abc-gifs/z.gif" alt="Z" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sign-emoji" style="display:none">☝️</span><div class="sign-letter">Z</div><div class="sign-desc">Index pointing sideways, traces Z in air</div></div>
+    </div>
+
+    <!-- NUMBERS -->
+    <div class="sec"><span class="sec-tag st-a">03</span><span class="sec-title">Numbers — 1 to 9</span><span class="sec-rule"></span></div>
+    <div class="signs-grid">
+      <div class="sign-card"><span class="sign-emoji">☝️</span><div class="sign-letter num">1</div><div class="sign-desc">Only index up, no thumb</div></div>
+      <div class="sign-card"><span class="sign-emoji">✌️</span><div class="sign-letter num">2</div><div class="sign-desc">Index+middle spread, no thumb</div></div>
+      <div class="sign-card"><span class="sign-emoji">🤟</span><div class="sign-letter num">3</div><div class="sign-desc">Thumb+index+middle extended</div></div>
+      <div class="sign-card"><span class="sign-emoji">🖐️</span><div class="sign-letter num">4</div><div class="sign-desc">4 fingers up, thumb tucked</div></div>
+      <div class="sign-card"><span class="sign-emoji">✋</span><div class="sign-letter num">5</div><div class="sign-desc">All 5 fingers spread open</div></div>
+      <div class="sign-card"><span class="sign-emoji">🤙</span><div class="sign-letter num">6</div><div class="sign-desc">Thumb touches pinky, 3 up</div></div>
+      <div class="sign-card"><span class="sign-emoji">🖖</span><div class="sign-letter num">7</div><div class="sign-desc">Thumb touches ring finger</div></div>
+      <div class="sign-card"><span class="sign-emoji">🖐️</span><div class="sign-letter num">8</div><div class="sign-desc">Thumb touches middle finger</div></div>
+      <div class="sign-card"><span class="sign-emoji">👌</span><div class="sign-letter num">9</div><div class="sign-desc">Thumb+index OK, middle+ring+pinky up</div></div>
+    </div>
+
+    <!-- DAILY SIGNS -->
+    <div class="sec"><span class="sec-tag st-v">04</span><span class="sec-title">Daily Signs (23)</span><span class="sec-rule"></span></div>
+    <div class="signs-grid">
+      <div class="sign-card"><span class="sign-emoji">👋</span><div class="sign-letter phrase">HELLO</div><div class="sign-desc">All 5 open, raised high, wave</div></div>
+      <div class="sign-card"><span class="sign-emoji">🙏</span><div class="sign-letter phrase">THANK YOU</div><div class="sign-desc">4 fingers from chin forward</div></div>
+      <div class="sign-card"><span class="sign-emoji">🤲</span><div class="sign-letter phrase">PLEASE</div><div class="sign-desc">Open 5-hand circles on chest</div></div>
+      <div class="sign-card"><span class="sign-emoji">✊</span><div class="sign-letter phrase">SORRY</div><div class="sign-desc">A-fist circular motion on chest</div></div>
+      <div class="sign-card"><span class="sign-emoji">👍</span><div class="sign-letter phrase">HELP</div><div class="sign-desc">Thumbs-up fist (A + thumb up)</div></div>
+      <div class="sign-card"><span class="sign-emoji">✊</span><div class="sign-letter phrase">YES</div><div class="sign-desc">S-fist nods downward</div></div>
+      <div class="sign-card"><span class="sign-emoji">✌️</span><div class="sign-letter phrase">NO</div><div class="sign-desc">Index+middle snap to thumb</div></div>
+      <div class="sign-card"><span class="sign-emoji">🍽️</span><div class="sign-letter phrase">FOOD</div><div class="sign-desc">O-hand raised, taps toward lips</div></div>
+      <div class="sign-card"><span class="sign-emoji">💧</span><div class="sign-letter phrase">WATER</div><div class="sign-desc">W-hand taps chin (not pointing up)</div></div>
+      <div class="sign-card"><span class="sign-emoji">🏠</span><div class="sign-letter phrase">HOME</div><div class="sign-desc">O-hand touches cheek twice</div></div>
+      <div class="sign-card"><span class="sign-emoji">🚽</span><div class="sign-letter phrase">BATHROOM</div><div class="sign-desc">T-hand shakes side to side</div></div>
+      <div class="sign-card"><span class="sign-emoji">😴</span><div class="sign-letter phrase">SLEEP</div><div class="sign-desc">All 5 fingers pointing downward</div></div>
+      <div class="sign-card"><span class="sign-emoji">💰</span><div class="sign-letter phrase">MONEY</div><div class="sign-desc">Bent O-hand taps open palm</div></div>
+      <div class="sign-card"><span class="sign-emoji">📞</span><div class="sign-letter phrase">CALL</div><div class="sign-desc">Y-hand (thumb+pinky) at ear</div></div>
+      <div class="sign-card"><span class="sign-emoji">😊</span><div class="sign-letter phrase">HAPPY</div><div class="sign-desc">5-hand brushes up chest</div></div>
+      <div class="sign-card"><span class="sign-emoji">😢</span><div class="sign-letter phrase">SAD</div><div class="sign-desc">5-hand spread, pointing down</div></div>
+      <div class="sign-card"><span class="sign-emoji">😠</span><div class="sign-letter phrase">ANGRY</div><div class="sign-desc">All fingers curled into claw</div></div>
+      <div class="sign-card"><span class="sign-emoji">❤️</span><div class="sign-letter phrase">LOVE</div><div class="sign-desc">Arms crossed on chest, fists</div></div>
+      <div class="sign-card"><span class="sign-emoji">🤟</span><div class="sign-letter phrase">I LOVE YOU</div><div class="sign-desc">ILY: thumb+index+pinky extended</div></div>
+      <div class="sign-card"><span class="sign-emoji">😌</span><div class="sign-letter phrase">FINE</div><div class="sign-desc">5-hand touches chest sideways</div></div>
+      <div class="sign-card"><span class="sign-emoji">❓</span><div class="sign-letter phrase">WHAT?</div><div class="sign-desc">Open palm shaken, wrist up</div></div>
+      <div class="sign-card"><span class="sign-emoji">📍</span><div class="sign-letter phrase">WHERE?</div><div class="sign-desc">Index pointing sideways, shakes</div></div>
+      <div class="sign-card"><span class="sign-emoji">🤔</span><div class="sign-letter phrase">HOW?</div><div class="sign-desc">Index+middle+ring+thumb flat angle</div></div>
+    </div>
+
+    <!-- SENTENCES -->
+    <div class="sec"><span class="sec-tag st-s">05</span><span class="sec-title">Common Daily Sentences</span><span class="sec-rule"></span></div>
+    <div class="phrase-grid">
+      <div class="phrase-card"><div class="phrase-en">My name is ___</div><div class="phrase-gl">MY NAME [FINGERSPELL]</div><div class="phrase-note">MY: flat hand on chest. NAME: two H-hands tap twice. Then fingerspell your name.</div></div>
+      <div class="phrase-card"><div class="phrase-en">I don't understand</div><div class="phrase-gl">I UNDERSTAND NOT</div><div class="phrase-note">NOT: A-hand thumb flicks out from chin. Negation follows the verb in ASL grammar.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Can you repeat that?</div><div class="phrase-gl">REPEAT YOU CAN?</div><div class="phrase-note">REPEAT: bent index circles over open palm. Raised brows = yes/no question.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Please slow down</div><div class="phrase-gl">PLEASE SLOW YOU</div><div class="phrase-note">SLOW: one hand strokes back of other from fingertips to wrist.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Where is the bathroom?</div><div class="phrase-gl">BATHROOM WHERE?</div><div class="phrase-note">Furrowed brow for WH-questions. BATHROOM: T-hand shakes. WHERE: index shakes.</div></div>
+      <div class="phrase-card"><div class="phrase-en">I need help</div><div class="phrase-gl">HELP I NEED</div><div class="phrase-note">NEED: bent X-hand bends at wrist downward. HELP: A-hand on palm, both lift up.</div></div>
+      <div class="phrase-card"><div class="phrase-en">How much does it cost?</div><div class="phrase-gl">COST HOW-MUCH?</div><div class="phrase-note">COST: index finger scrapes down open palm. HOW-MUCH: 5-hand flicks up from fist.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Nice to meet you</div><div class="phrase-gl">MEET YOU NICE</div><div class="phrase-note">MEET: two index fingers come together. NICE: flat hand wipes across open palm.</div></div>
+      <div class="phrase-card"><div class="phrase-en">What is your name?</div><div class="phrase-gl">YOUR NAME WHAT?</div><div class="phrase-note">Furrowed brow for WH-question. YOUR: flat hand pushed toward person.</div></div>
+      <div class="phrase-card"><div class="phrase-en">I don't know</div><div class="phrase-gl">I KNOW NOT</div><div class="phrase-note">KNOW: bent hand taps temple. NOT: A-hand thumb flick out from under chin.</div></div>
+      <div class="phrase-card"><div class="phrase-en">I am deaf</div><div class="phrase-gl">I DEAF</div><div class="phrase-note">DEAF: index touches near ear then corner of mouth. Core identity sign.</div></div>
+      <div class="phrase-card"><div class="phrase-en">I love you</div><div class="phrase-gl">I LOVE YOU (ILY)</div><div class="phrase-note">ILY handshape: thumb + index + pinky all extended simultaneously.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Good morning, how are you?</div><div class="phrase-gl">MORNING GOOD. YOU HOW?</div><div class="phrase-note">Raised brows for yes/no. HOW: bent hands roll forward. YOU: point.</div></div>
+      <div class="phrase-card"><div class="phrase-en">I am hungry</div><div class="phrase-gl">I HUNGRY</div><div class="phrase-note">HUNGRY: C-hand moves down throat and chest. Facial expression adds urgency.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Can you write it down?</div><div class="phrase-gl">WRITE YOU CAN?</div><div class="phrase-note">WRITE: mime writing on open palm. Raised brows = yes/no question.</div></div>
+      <div class="phrase-card"><div class="phrase-en">Thank you / You're welcome</div><div class="phrase-gl">THANK-YOU. WELCOME.</div><div class="phrase-note">Both use flat hand from chin forward. WELCOME sweeps wider to the side.</div></div>
+    </div>
+
+    <!-- DISAMBIGUATION -->
+    <div class="sec"><span class="sec-tag st-r">06</span><span class="sec-title">Telling similar signs apart</span><span class="sec-rule"></span></div>
+    <div class="diff-wrap">
+      <table class="diff-table">
+        <thead><tr><th>Signs</th><th>Exact distinguishing rule used by the detector</th></tr></thead>
+        <tbody>
+          <tr><td>A, S, E, M, N, T</td><td>All are fists. A = thumb beside index, mid-height. S = thumb wraps over fingers (tip above index DIP). T = thumb pokes between index and middle MCPs. E = thumb below palm. M = thumb below all 3 of index+middle+ring PIPs. N = thumb below index+middle PIPs only (ring PIP is above thumb).</td></tr>
+          <tr><td>U, V, R</td><td>All have index+middle pointing up. The detector measures the distance between index and middle tips (imd). R wins if imd &lt; 0.19 (crossed). U wins if imd is 0.10–0.27 (together). V wins if imd ≥ 0.27 (spread). Only one can win — the others are zeroed.</td></tr>
+          <tr><td>G, H</td><td>Both point sideways. G = thumb also extended. H = no thumb. When both conditions fire, thumb extension determines the winner.</td></tr>
+          <tr><td>K, P</td><td>Identical handshape. K = fingers pointing upward. P = fingers pointing downward.</td></tr>
+          <tr><td>G, Q</td><td>Identical handshape. G = pointing sideways. Q = pointing downward.</td></tr>
+          <tr><td>I, J, Y</td><td>All use pinky. I = pinky only, no thumb. J = pinky + thumb with tpd 0.26–0.70. Y = pinky + thumb with tpd above 0.70 (wide shaka). Three-way switch — only one wins.</td></tr>
+          <tr><td>6, 7, 8, 9</td><td>Thumb touches a different finger. 6 = pinky. 7 = ring. 8 = middle. 9 = index (OK circle). Each uses a unique thumb-to-finger distance threshold.</td></tr>
+          <tr><td>HELP vs A</td><td>HELP = thumbs-up fist (thumb pointing UP, tip above index MCP). A = thumb rests beside index at the same height. HELP explicitly zeroes A when it scores ≥ 98.</td></tr>
+          <tr><td>W vs WATER</td><td>Same hand (3 fingers up). W = fingers pointing strictly up (pUP). WATER = same fingers but hand tilted (not pUP). Mutually exclusive — one zeros the other.</td></tr>
+          <tr><td>SLEEP vs SAD</td><td>Both are 5-hand pointing down. SAD requires index-to-pinky spread (ipd) above 0.30 — fingers must be spread apart. SLEEP has fingers closer together.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
